@@ -1,21 +1,13 @@
-# Шаблон специфікації аналітика (refinement)
-
-Копіюйте цей файл на кожну фічу/епік. Тримайте ID стабільними в Jira/ADO/wiki-посиланнях.
-
----
-
-## Заголовок
+# Контактна форма Фундації Лятошинського
 
 | Поле | Значення |
-|------|----------|
-| ID фічі | FEAT-____ |
-| Назва | |
-| Автор | |
-| Статус | Відкриття / Уточнення / Готово |
-| Стейкхолдери | |
-| Останнє оновлення | |
-
----
+| --- | --- |
+| ID фічі | FEAT-02 ([запит № 2](https://github.com/denterra/sdd-workshop-DenisT/issues/2)) |
+| Назва | Обов’язковий телефон і необов’язкове CV або портфоліо у формі «Контакти» |
+| Автор | Denis Bessarabov |
+| Статус | На уточненні |
+| Стейкхолдери | Відвідувачі сторінки «Контакти», команда опрацювання звернень, власник продукту та відповідальний за приватність Фундації |
+| Останнє оновлення | 2026-11-28 |
 
 ## 1. Постановка проблеми
 
@@ -99,25 +91,25 @@
 
 ## 7. Відкриті питання
 
-**День 2.** Формулювання, зв’язки, запропоновані ролі й дати перенесено з [переліку відкритих питань](contact-form-feature.md#8-відкриті-питання). Наведені дати є пропозиціями для планування.
+**День 2.** Формулювання та зв’язки збережено з [переліку відкритих питань](contact-form-feature.md#8-відкриті-питання). Станом на 28.11.2026 для відкритих питань запропоновано оновлені дати. Вони очікують підтвердження власників.
 
 | ID | Питання | Що блокує | Запропонована роль | Запропонована дата | Зв’язки |
 | --- | --- | --- | --- | --- | --- |
-| Q-01 | What maximum size should the Foundation accept for one PDF? If the proposed inclusive limit of 5 MB is approved, does that mean 5,000,000 or 5,242,880 bytes? | The form, API and boundary tests need the same last accepted byte. | Product Owner | 2026-11-25 | AC-05, AC-06, AC-19 / RULE-10 |
-| Q-02 | Do you approve the proposed English and Ukrainian error texts in AC-11? Should staff notifications follow the visitor’s language or use a fixed language for the Foundation? | The answers determine the expected text for each locale in the form and in the recipient’s mailbox. | Foundation content lead | 2026-11-30 | AC-04, AC-10, AC-11 / RULE-07, RULE-11 |
-| Q-03 | Should staff receive the PDF in the email itself or through a private link? If the file is kept outside email, is private server disk or private object storage (blob) approved? | Email-only delivery and link delivery require different storage, access and deletion arrangements. | Foundation service owner, with IT lead | 2026-11-26 | AC-13, AC-17, AC-18 / RULE-10, RULE-11, RULE-13 |
-| Q-04 | If the PDF is saved but email delivery fails, should the Foundation keep the request and retry delivery, or discard it and ask the visitor to resubmit? What should the visitor see? | This sets the success condition and determines how to avoid duplicate requests or files left behind after a retry. | Foundation contact-operations lead | 2026-11-27 | AC-10, AC-23, AC-24, AC-25, AC-28 / RULE-09, RULE-12, RULE-13 |
-| Q-05 | Which mailbox receives notifications, and who may see the phone number or open the PDF: everyone handling enquiries or only the staff assigned to that submission? | The recipient list and access tests depend on the authorized audience. This also determines whether putting the phone or CV directly in a shared mailbox is acceptable. | Foundation data owner | 2026-11-26 | AC-04, AC-14, AC-18, AC-30 / RULE-11, RULE-13 |
-| Q-06 | What retention period applies to the phone and PDF, what event starts it, and which copies must be deleted, including email attachments? If it starts at closure, who marks a request closed and where? | The proposed 90 days after closure is unconfirmed. Without the start event and covered copies, the deletion date cannot be calculated or tested. | Foundation privacy lead | 2026-11-27 | AC-15, AC-31, AC-32 / RULE-10, RULE-13 |
-| Q-07 | Does the existing privacy notice cover CV processing? Must the server reject a request without consent, and does the Foundation need a record of that consent? | Today only the browser checks the box. The answer determines the wording, the API contract and whether consent evidence must be stored. | Foundation privacy lead | 2026-11-27 | AC-08, AC-27 / RULE-06, RULE-13, RULE-16 |
-| Q-08 | Which email addresses should the contact form accept? For example, should a visitor be able to use `name+cv@example.org`? | The browser and server apply different rules. The answer determines whether a visitor with otherwise valid contact details can complete submission. | Product Owner | 2026-11-30 | AC-04, AC-16 / RULE-02, RULE-16 |
-| Q-09 | Is a phone number required only on Contacts? Should partnership enquiries and requests for notes still work without a phone or PDF? | All three flows use the shared form. The answer sets the scope of the new validation and the regression tests. | Product Owner | 2026-11-25 | AC-01, AC-02, AC-16 / RULE-04, RULE-10, RULE-15 |
+| Q-01 | What maximum size should the Foundation accept for one PDF? If the proposed inclusive limit of 5 MB is approved, does that mean 5,000,000 or 5,242,880 bytes? | The form, API and boundary tests need the same last accepted byte. | Власник продукту | 2026-11-30 | AC-05, AC-06, AC-19 / RULE-10 |
+| Q-02 | Do you approve the proposed English and Ukrainian error texts in AC-11? Should staff notifications follow the visitor’s language or use a fixed language for the Foundation? | The answers determine the expected text for each locale in the form and in the recipient’s mailbox. | Відповідальний за контент Фундації | 2026-11-30 | AC-04, AC-10, AC-11 / RULE-07, RULE-11 |
+| Q-03 | Should staff receive the PDF in the email itself or through a private link? If the file is kept outside email, is private server disk or private object storage (blob) approved? | Email-only delivery and link delivery require different storage, access and deletion arrangements. | Власник сервісу Фундації за участю керівника ІТ | 2026-11-30 | AC-13, AC-17, AC-18 / RULE-10, RULE-11, RULE-13 |
+| Q-04 | If the PDF is saved but email delivery fails, should the Foundation keep the request and retry delivery, or discard it and ask the visitor to resubmit? What should the visitor see? | This sets the success condition and determines how to avoid duplicate requests or files left behind after a retry. | Керівник команди опрацювання звернень | 2026-11-30 | AC-10, AC-23, AC-24, AC-25, AC-28 / RULE-09, RULE-12, RULE-13 |
+| Q-05 | Which mailbox receives notifications, and who may see the phone number or open the PDF: everyone handling enquiries or only the staff assigned to that submission? | The recipient list and access tests depend on the authorized audience. This also determines whether putting the phone or CV directly in a shared mailbox is acceptable. | Власник даних Фундації | 2026-11-30 | AC-04, AC-14, AC-18, AC-30 / RULE-11, RULE-13 |
+| Q-06 | What retention period applies to the phone and PDF, what event starts it, and which copies must be deleted, including email attachments? If it starts at closure, who marks a request closed and where? | The proposed 90 days after closure is unconfirmed. Without the start event and covered copies, the deletion date cannot be calculated or tested. | Відповідальний за приватність Фундації | 2026-12-01 | AC-15, AC-31, AC-32 / RULE-10, RULE-13 |
+| Q-07 | Does the existing privacy notice cover CV processing? Must the server reject a request without consent, and does the Foundation need a record of that consent? | Today only the browser checks the box. The answer determines the wording, the API contract and whether consent evidence must be stored. | Відповідальний за приватність Фундації | 2026-12-01 | AC-08, AC-27 / RULE-06, RULE-13, RULE-16 |
+| Q-08 | Which email addresses should the contact form accept? For example, should a visitor be able to use `name+cv@example.org`? | The browser and server apply different rules. The answer determines whether a visitor with otherwise valid contact details can complete submission. | Власник продукту | 2026-11-30 | AC-04, AC-16 / RULE-02, RULE-16 |
+| Q-09 | Is a phone number required only on Contacts? Should partnership enquiries and requests for notes still work without a phone or PDF? | All three flows use the shared form. The answer sets the scope of the new validation and the regression tests. | Власник продукту | 2026-11-30 | AC-01, AC-02, AC-16 / RULE-04, RULE-10, RULE-15 |
 
-**Аналіз макета.** Нижче наведено запропоновані ролі. Дати для Q-10–Q-24 — пропозиції для refinement станом на 26.11.2026. Спочатку заплановано уточнення правил полів і безпеки, потім — текстів, взаємодії та операційних залежностей. [Питання за категоріями](figma-contact-form-analysis.md#питання-за-категоріями-з-ai-аналізу)
+**Аналіз макета.** Ролі й дати в таблиці запропоновано для refinement. [Питання за категоріями](figma-contact-form-analysis.md#питання-за-категоріями-з-ai-аналізу)
 
 | ID | Питання | Що блокує | Запропонована роль | Запропонована дата |
 | --- | --- | --- | --- | --- |
-| Q-10 | [Бізнес-правила] Яку мінімальну довжину повідомлення погоджує Фундація: чи досить п’яти літер у слові «Вітаю»? | Мінімальна довжина повідомлення | Власник продукту | 2026-11-27 |
+| Q-10 | [Бізнес-правила] Яку мінімальну довжину повідомлення погоджує Фундація: чи досить п’яти літер у слові «Вітаю»? | Мінімальна довжина повідомлення | Власник продукту | 2026-11-30 |
 | Q-11 | [Бізнес-правила] Чи може Фундація обіцяти відповідь протягом двох–трьох робочих днів для всіх звернень, зокрема для запитів до архіву? | Обіцяний строк відповіді | Керівник команди опрацювання звернень | 2026-11-30 |
 | Q-12 | [Поведінка UI] Що має залишитися у формі, коли відвідувач змінює мову після введення тексту, вибору PDF і надання згоди? | Збереження чернетки при зміні мови | Власник продукту | 2026-11-30 |
 | Q-13 | [Поведінка UI] Якщо відвідувач увів «Тест», а потрібно п’ять символів, у який момент він має дізнатися, що саме заважає надіслати форму? | Пояснення причини помилки | Дизайнер форми | 2026-11-30 |
@@ -127,17 +119,17 @@
 | Q-17 | [Інтеграція] Якщо відвідувач скористається адресою з екрана помилки й напише напряму, чи потрапить такий лист до тієї самої черги опрацювання, що й звернення з форми? | Обробка прямих звернень | Керівник команди опрацювання звернень | 2026-12-01 |
 | Q-18 | [Крайові випадки] Якщо відвідувач перетягне два PDF одночасно, який файл залишиться у формі й за якою ознакою людина зрозуміє свій вибір? | Вибір одного з кількох файлів | Дизайнер форми | 2026-11-30 |
 | Q-19 | [Крайові випадки] Якщо зв’язок зникне під час завантаження PDF, до надсилання самого звернення, чи зможе людина прибрати вкладення та надіслати вже введений текст? | Поведінка після обриву завантаження | Власник продукту | 2026-11-30 |
-| Q-20 | [Крайові випадки] Чи зараховується кінцевий пробіл у повідомленні «Тест » як п’ятий символ? | Підрахунок довжини повідомлення | Власник продукту | 2026-11-27 |
+| Q-20 | [Крайові випадки] Чи зараховується кінцевий пробіл у повідомленні «Тест » як п’ятий символ? | Підрахунок довжини повідомлення | Власник продукту | 2026-11-30 |
 | Q-21 | [Крайові випадки] Якщо після відправлення зв’язок зник і номер звернення не з’явився, як відвідувач дізнається, чи отримала Фундація першу спробу? | З’ясування результату після втрати зв’язку | Керівник команди опрацювання звернень | 2026-12-01 |
-| Q-22 | [Бізнес-правила] Чи має контактна форма приймати міжнародний номер із 7–9 цифрами разом із кодом країни, як допускає макет, чи для всіх номерів потрібні щонайменше 10 цифр, як вимагає сервер сайту? | Допустима довжина міжнародного номера | Власник продукту | 2026-11-27 |
+| Q-22 | [Бізнес-правила] Чи має контактна форма приймати міжнародний номер із 7–9 цифрами разом із кодом країни, як допускає макет, чи для всіх номерів потрібні щонайменше 10 цифр, як вимагає сервер сайту? | Допустима довжина міжнародного номера | Власник продукту | 2026-11-30 |
 
 **Питання, додані під час уточнення NFR.** Ролі запропоновано для refinement. Дати відповіді запропоновані для планування й очікують підтвердження власників.
 
 | ID | Питання | Що блокує | Запропонований власник рішення | Запропонована дата |
 | --- | --- | --- | --- | --- |
-| Q-23 | Що має відбутися зі зверненням і вкладенням, якщо PDF визнано шкідливим або його безпечність не вдалося перевірити? Що бачить відвідувач і чи може він надіслати звернення без файлу? | Остаточні критерії для обох результатів перевірки в NFR-04. | Відповідальний за безпеку Фундації | 2026-11-27 |
-| Q-24 | Які критерії доступності Фундація приймає для форми та в яких комбінаціях браузера й екранного читача перевіряти помилки й стани завантаження? | Погодження обсягу приймальної перевірки NFR-05. | Власник продукту Фундації за участю дизайнера | 2026-12-01 |
-| Q-25 | Якщо за Q-06 відлік починатиметься із закриття, як визначити дату видалення телефону та PDF для звернення, у якого немає зафіксованої дати закриття? | Крайовий випадок NFR-02. Без рішення немає очікуваної дати для перевірки видалення. | Відповідальний за приватність Фундації (як у Q-06) | Разом із Q-06 |
+| Q-23 | Що має відбутися зі зверненням і вкладенням, якщо PDF визнано шкідливим або його безпечність не вдалося перевірити? Що бачить відвідувач і чи може він надіслати звернення без файлу? | Остаточні критерії для обох результатів перевірки в NFR-04. | Відповідальний за безпеку Фундації | 2026-12-01 |
+| Q-24 | Які критерії доступності Фундація приймає для форми та в яких комбінаціях браузера й екранного читача перевіряти помилки й стани завантаження? | Погодження обсягу приймальної перевірки NFR-05. | Власник продукту за участю дизайнера форми | 2026-12-01 |
+| Q-25 | Якщо за Q-06 відлік починатиметься із закриття, як визначити дату видалення телефону та PDF для звернення, у якого немає зафіксованої дати закриття? | Крайовий випадок NFR-02. Без рішення немає очікуваної дати для перевірки видалення. | Відповідальний за приватність Фундації | 2026-12-01 |
 
 ## 8. Сигнали приймання
 
@@ -187,8 +179,8 @@ AC-34–AC-38 фіксують поведінку з [таблиці прави�
 | AC-34 | **Дано** імена довжиною 1, 2, 50 і 51 символ. **Коли** сервер перевіряє кожне ім’я окремо, **тоді** 2 і 50 проходять, 1 і 51 дають помилку імені. При введенні одного символу у формі надсилання також блокується. | RULE-01 |
 | AC-35 | **Дано** адреси `name@example.org` і `name+cv@example.org`. **Коли** кожну перевіряють через форму та окремо на сервері, **тоді** першу приймають обидві перевірки, а для другої перевірка формату у формі проходить і сервер відхиляє адресу. | RULE-02 |
 | AC-36 | **Дано** повідомлення довжиною 9, 10, 1000 і 1001 символ. **Коли** сервер перевіряє кожне окремо, **тоді** 10 і 1000 проходять, 9 і 1001 дають помилку повідомлення. При введенні дев’яти символів у формі надсилання також блокується. | RULE-03 |
-| AC-37 | **Дано** коректний запит із додатковим текстовим полем `exampleTag` зі значенням `demo`. **Коли** чинний контактний API приймає запит, **тоді** в повернених даних звернення є `exampleTag` з тим самим значенням. | RULE-17 |
-| AC-38 | **Дано** дані для поштового шаблону без поля `formType`. **Коли** сформовано HTML і звичайний текст листа, **тоді** в обох версіях заголовок містить «New Contact Form Submission». | RULE-18 |
+| AC-37 | **Регресійний критерій.** **Дано** коректний запит із додатковим текстовим полем `exampleTag` зі значенням `demo`. **Коли** чинний контактний API приймає запит, **тоді** в повернених даних звернення є `exampleTag` з тим самим значенням. | RULE-17 |
+| AC-38 | **Регресійний критерій.** **Дано** дані для поштового шаблону без поля `formType`. **Коли** сформовано HTML і звичайний текст листа, **тоді** в обох версіях заголовок містить «New Contact Form Submission». | RULE-18 |
 
 ### Доступ і зберігання · очікують рішення Фундації
 
@@ -234,7 +226,7 @@ AC-34–AC-38 фіксують поведінку з [таблиці прави�
 | --- | --- | --- |
 | RULE-01 | AC-34 | Перевірити нижню й верхню межі довжини імені. [ContactForm.tsx:58](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/contact-form/ContactForm.tsx#L58) |
 | RULE-02 | AC-35 | Звичайна адреса та адреса з плюсом. Цільову поведінку уточнює Q-08. [ContactForm.tsx:64](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/contact-form/ContactForm.tsx#L64) |
-| RULE-03 | AC-36 | Межі повідомлення з регресійної таблиці. Q-10 і Q-20 залишаються відкритими. [ContactForm.tsx:66](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/contact-form/ContactForm.tsx#L66) |
+| RULE-03 | AC-36 | Межі повідомлення з регресійної таблиці. Q-10 і Q-20 залишаються відкритими. [Форма прибирає крайні пробіли й перевіряє 10–1000 символів](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/contact-form/ContactForm.tsx#L68-L71), [сервер рахує довжину отриманого рядка](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/lib/utils/validateContactData.ts#L34-L40), [серверні межі 10 і 1000](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/constants/validation.ts#L6-L7) |
 | RULE-04 | AC-01, AC-02, AC-04, AC-16, AC-24, AC-26, AC-27 | Порожній, очищений або відсутній номер. |
 | RULE-05 | AC-03, AC-04 | Неповний номер і номер у сповіщенні за умови погодження Q-05. [useHandlePhoneInput.ts:73](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/hooks/use-handle-phone-input/useHandlePhoneInput.ts#L73) |
 | RULE-06 | AC-08, AC-27 | Знята згода, видима причина й відсутність запиту. [ContactForm.tsx:72](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/contact-form/ContactForm.tsx#L72) |
@@ -245,40 +237,24 @@ AC-34–AC-38 фіксують поведінку з [таблиці прави�
 | RULE-11 | AC-04, AC-17, AC-18, AC-13, AC-14, AC-29, AC-30 | Перевірити в одержувача сповіщення та сам документ. |
 | RULE-12 | AC-04, AC-10, AC-18, AC-25, AC-26, AC-28 | Розрізняти прийняття листа поштою і фактичне отримання. [route.ts:17](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/api/collaboration/route.ts#L17) |
 | RULE-13 | AC-13, AC-14, AC-15, AC-30, AC-31, AC-32, AC-33 | Умовні перевірки доступу та видалення після погодження. [route.ts:17](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/api/collaboration/route.ts#L17) |
-| RULE-14 | AC-09, AC-22, AC-23, AC-28 | Повторне натискання під час запиту та стан кнопки після збою. [ContactForm.tsx:36](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/contact-form/ContactForm.tsx#L36) |
+| RULE-14 | AC-09, AC-22, AC-23, AC-28 | Повторне натискання під час запиту та стан кнопки після збою. [Форма отримує стан надсилання](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/components/forms/offer-collaboration-form/OfferCollaborationForm.tsx#L71) |
 | RULE-15 | AC-01, AC-03 | Порожній і неповний номер. Суміжні сценарії — регресійний запис AC-12. [useHandlePhoneInput.ts:152](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/shared/hooks/use-handle-phone-input/useHandlePhoneInput.ts#L152) |
-| RULE-16 | AC-02, AC-05, AC-10, AC-11, AC-19, AC-20, AC-21, AC-26 | Відхилення хибного запиту, відсутність листа після відмови. [validateContactData.ts:13](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/lib/utils/validateContactData.ts#L13) |
+| RULE-16 | AC-02, AC-05, AC-10, AC-11, AC-19, AC-20, AC-21, AC-26 | Відхилення хибного запиту, відсутність листа після відмови. [Відмова при помилці поля](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/api/collaboration/route.ts#L9-L13) |
 | RULE-17 | AC-37 | Повернення назви файлу не підтверджує передавання документа. [validateRequestData.ts:7](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/lib/utils/validateRequestData.ts#L7) |
 | RULE-18 | AC-38 | Перевірити заголовок в HTML і текстовій версії листа без заданого типу форми. [emails.ts:85](https://github.com/denterra/sdd-workshop-DenisT/blob/36a7e8b5fe629b4a1306bf93a037c12c02264608/app/services/email/emails/emails.ts#L85) |
 
 ---
 
-## 10. Планування MVP / PoC (необов'язково, перед повною розробкою)
+## 10. PoC для правила довжини повідомлення
 
-Використовуйте, коли команді потрібен **перевірений зріз** до зобов'язань на повну поставку. Деталі в `mvp-poc-slice-template.md`.
+**H-01.** За експериментального мінімуму у п’ять символів після видалення крайніх пробілів форма й сервер мають прийняти «Вітаю» та «Привіт» і відхилити «Тест» та «Тест » із кінцевим пробілом. Запропоноване вікно перевірки — 30.11–11.12.2026.
 
-| Поле | Значення |
-|------|----------|
-| Тип зрізу | PoC / MVP / Spike |
-| Гіпотеза (1 речення) | |
-| Найменший перевірюваний зріз | |
-| Цільове вікно | напр. 2 тижні |
+| Межа | Що перевіряємо |
+| --- | --- |
+| SLICE-IN-01, SLICE-IN-02, SLICE-IN-03 | Чотири рядки через форму та прямим запитом. Окремо перевіряємо пояснення помилки українською й англійською. |
+| SLICE-OUT-01, SLICE-OUT-02, SLICE-OUT-03 | Зміни правил телефону, робота з PDF і фактична доставка листа залишаються за межами експерименту. |
 
-### Межі лише для зрізу
-
-| ID | У зрізі | Відкладено на повну фічу |
-|----|---------|--------------------------|
-| SLICE-01 | | |
-
-### Сигнали успіху: PoC проти продакшену
-
-| ID | Сигнал | Поріг PoC | Поріг продакшену |
-|----|--------|-----------|------------------|
-| SIG-01 | | | |
-
-**Достатньо для refinement:** у зрізу PoC/MVP є **явні рядки OUT**; гіпотеза спростовна; зобов'язання для продакшену (якщо є) названі у стовпці SIG.
-
----
+Для SIG-P-01 очікуємо збігу в усіх восьми спробах. Один протилежний результат спростовує H-01. Для SIG-P-02 рецензент за текстом помилки кожною мовою має назвати поле й пояснити, як виправити введення. Цільовий мінімум, облік пробілів і момент показу помилки залежать від Q-10, Q-20 і Q-13. [План перевірки та докази попередньої проби](slice-contact-form.md)
 
 ## Нефункціональні вимоги (NFR)
 
@@ -295,20 +271,6 @@ AC-34–AC-38 фіксують поведінку з [таблиці прави�
 
 ---
 
-## Доменні розширення
-
-### Приватність / персональні дані
-| ID | Вимога |
-|----|--------|
-| | |
-
-### Зберігання й сповіщення (напр. вкладення, листи)
-| ID | Вимога |
-|----|--------|
-| | |
-
----
-
 ## Чекліст refinement
 
 - [ ] Проблему й результат узгоджено із замовником
@@ -316,14 +278,6 @@ AC-34–AC-38 фіксують поведінку з [таблиці прави�
 - [x] Правила мають джерела або позначені як чернетка
 - [ ] Сигнали приймання можна показати на демо
 - [x] Для всіх відкритих питань зазначено запропонованих власників і дати відповіді
-
----
-
-## Анти-патерни (видаліть перед поширенням, якщо не потрібні)
-
-- Не вставляйте сюди схему БД, якщо це не обмеження
-- Не пишіть піксельних специфікацій UI: посилайтеся на дизайн, коли він готовий
-- Не закривайте відкриті питання здогадками: позначайте їх як ASM-##
 
 ---
 
@@ -379,8 +333,8 @@ S1 задає загальну мету. Її конкретизують S2 → 
 | Прямого речення немає | RULE-01† · ім’я | AC-34 | [кадр 1:3][tm-figma] · Full name | Перевірити імена довжиною 1, 2, 50 та 51 символ за регресійною таблицею розділу 8. | Draft |
 | Прямого речення немає | RULE-02† · email | AC-35 | [кадр 1:3][tm-figma] · Email address | Зіставити приймання звичайної адреси та адреси з плюсом у формі й на сервері. | Open Q-08 |
 | Прямого речення немає | RULE-03† · повідомлення | AC-36 | [кадр 1:3][tm-figma] · Your message | Відтворити межі 9, 10, 1000 і 1001 символ із регресійної таблиці. Окремо погодити мінімум та облік пробілів. | Open Q-10, Q-20 |
-| Прямого речення немає | RULE-17† · додаткові поля відповіді | AC-37 | Поза кадром · API | Надіслати коректні поля та exampleTag зі значенням demo. Звірити повернені ключ і значення. | Draft |
-| Прямого речення немає | RULE-18† · тип форми в листі | AC-38 | Поза кадром · поштовий шаблон | Пропустити formType. Порівняти заголовок «New Contact Form Submission» в HTML і звичайному тексті. | Draft |
+| Прямого речення немає | RULE-17† · додаткові поля відповіді | AC-37 | Поза кадром · API | Регресійна перевірка. Надіслати коректні поля та exampleTag зі значенням demo. Звірити повернені ключ і значення. | Draft |
+| Прямого речення немає | RULE-18† · тип форми в листі | AC-38 | Поза кадром · поштовий шаблон | Регресійна перевірка. Пропустити formType. Порівняти заголовок «New Contact Form Submission» в HTML і звичайному тексті. | Draft |
 | Контекст: S2, S3, S4 | NFR-01 · приватність | AC-04, AC-14, AC-30 | Поза кадром · пошта й права доступу | Порівняти дані сповіщення, видимість телефону й доступ до PDF за погодженою роллю. | Open Q-03, Q-05, Q-07 |
 | Прямого речення немає | NFR-02 · зберігання | AC-15, AC-31, AC-32 | Поза кадром · зберігання | На погодженій межі окремо перевірити номер, файл та раніше видане посилання. Випадок без дати закриття очікує відповіді на Q-25. | Open Q-06, Q-25 |
 | Контекст: S3 | NFR-03 · безпека файлу | AC-05, AC-06, AC-07, AC-19, AC-20, AC-21, AC-26 | [кадр 1:3][tm-figma] · помилки файлу; сервер поза кадром | Перевірити підміну вмісту, MIME та граничні розміри. Для відхиленого звернення перевірити відсутність сповіщення. | Open Q-01 |
